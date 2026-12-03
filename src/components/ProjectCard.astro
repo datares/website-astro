@@ -1,0 +1,55 @@
+---
+import { DIVISION_STYLES, FALLBACK_STYLE, type Project } from "../lib/projects";
+
+interface Props {
+  project: Project;
+  termSlug: string;
+}
+
+const { project, termSlug } = Astro.props;
+const style = DIVISION_STYLES[project.division] ?? FALLBACK_STYLE;
+const search = [project.title, project.team, project.members, project.description, project.division]
+  .join(" ")
+  .toLowerCase();
+---
+
+<button
+  type="button"
+  class="project-card group flex w-full flex-col text-left focus:outline-none"
+  data-id={project.id}
+  data-term={termSlug}
+  data-division={project.division}
+  data-search={search}
+>
+  <div
+    class="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm transition duration-200 group-hover:-translate-y-1 group-hover:shadow-lg group-focus-visible:ring-4 group-focus-visible:ring-quaternary/60"
+  >
+    {
+      project.thumbnail ? (
+        <img
+          src={project.thumbnail}
+          alt={`First slide of ${project.title}`}
+          class="h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="450"
+        />
+      ) : (
+        <div class={`flex h-full w-full items-center justify-center p-6 text-center ${style.panel}`}>
+          <span class="line-clamp-3 text-lg font-bold leading-snug">{project.title}</span>
+        </div>
+      )
+    }
+    <div class="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+      <span class="text-sm font-medium text-white">View project →</span>
+    </div>
+  </div>
+  <div class="mt-3 flex items-start justify-between gap-3 px-0.5">
+    <div class="min-w-0">
+      <h3 class="line-clamp-2 font-semibold leading-snug text-slate-900">{project.title}</h3>
+      <p class="mt-0.5 truncate text-sm text-slate-500">{project.team}</p>
+    </div>
+    <span class={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold ${style.chip}`}>{project.division}</span>
+  </div>
+</button>
