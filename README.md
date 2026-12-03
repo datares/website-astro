@@ -46,6 +46,16 @@ Page layout templates are stored here. Almost every page should be able to use `
 
 `.astro`, `.md`, and `.mdx` files here are automatically rendered to pages on the final website by Astro. For ease of future editing, prioritize using the simplest format, only upgrading to a more expressive format if explicitly necessary. (ie. `.md`, then `.mdx`, then `.astro`).
 
+## Adding a quarter's demo day projects
+
+The [Projects page](https://www.ucladatares.com/projects) shows every quarter saved in `src/data/projects/`. At the end of each quarter, **before the demo day site is taken down**, run (on a Mac, so first-slide thumbnails get generated):
+
+```
+npm run import-projects -- --term "Winter 2027" --api https://dataresdemoday.netlify.app
+```
+
+This writes `src/data/projects/winter-2027.json` and copies the decks and thumbnails to `public/projects/winter-2027/`. Commit both and deploy. Re-running replaces only that quarter. To fix a typo, edit the JSON directly. If you only have an export folder (project JSON + `<id>.pptx` files), use `--dir <folder>` instead of `--api`.
+
 ## Commands
 
 All commands are run from the root of the project, from a terminal:
